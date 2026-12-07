@@ -241,7 +241,7 @@ function Update-SiSExpirationDate ($instance) {
   $sql = 'UPDATE UGN SET XD = NULL WHERE UID = @id;'
  }
  process {
-  # if (!$_.sis) { return $_ }
+  if (!$_.sis) { return $_ }
   $vars = "id=$($_.sis.UID)"
   if (!$WhatIf) { New-SqlOperation -Server $instance -Query $sql -Parameters $vars }
   Write-Host ('{0},{1},Expiration Date Cleared' -f $MyInvocation.MyCommand.Name, $_.samid) -F Yellow
